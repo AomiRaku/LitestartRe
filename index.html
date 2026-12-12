@@ -1623,53 +1623,148 @@
       margin-bottom: 0;
     }
 
-    /* 关于弹窗：底色仿照设置面板（面板层），卡片改用卡片层浮于其上——
-       浅色下面板更深、卡片更浅，深色下相反（M3 海拔规范），与设置页观感一致 */
+    /* 关于弹窗 */
     .modal-dialog.about-dialog {
-      background-color: var(--settings-panel-bg);
-    }
-
-    /* 关于弹窗中的分组卡片：与设置页卡片同底色、同圆角，卡内每项占一行 */
-    .about-card {
+      width: 480px;
+      max-width: 92vw;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      margin-bottom: 4px;
-      /* 覆盖 settings-card 的左右零内边距：给行留出缩进，hover 衬底不顶卡片边缘 */
-      padding: 12px 8px;
-      background-color: var(--settings-card-bg);
-      line-height: 1.6;
     }
 
-    /* 关于弹窗行：整行可点，hover 衬底左右通到卡片边缘（负边距抵消卡片 8px 内边距），
-       内容位置通过加宽内边距保持 16px 缩进不变 */
-    .about-card .about-row {
+    .about-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 12px 0;
+    }
+
+    .about-icon {
+      width: 80px;
+      height: 80px;
+      display: block;
+      margin-bottom: 18px;
+      border-radius: 20px;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.14));
+      -webkit-user-drag: none;
+    }
+
+    .about-name {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--neutral-foreground-rest);
+    }
+
+    .about-desc {
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--neutral-foreground-rest);
+    }
+
+    .about-version {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--settings-text-secondary);
+    }
+
+    .about-dialog .update-notice {
+      margin: 24px 12px 0;
+    }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 12px;
+      margin-top: 36px;
+    }
+
+    .about-credits {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--neutral-foreground-rest);
+    }
+
+    .about-credit-link {
+      display: inline-block;
+      color: inherit;
+      font-weight: 500;
+      padding: 2px 4px;
+      margin: -2px -2px;
+      border-radius: 4px;
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .about-credit-link:hover {
+      background-color: var(--neutral-fill-rest);
+    }
+
+    .about-credit-link:active {
+      background-color: var(--neutral-fill-rest-active);
+      transform: scale(0.96);
+    }
+
+    .about-license-note {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--settings-text-secondary);
+    }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 18px;
+      margin-top: 18px;
+    }
+
+    .about-link {
+      display: inline-block;
+      padding: 3px 6px;
+      margin: 0;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--settings-text-primary);
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .about-link:hover {
+      background-color: var(--neutral-fill-rest);
+    }
+
+    .about-link:active {
+      background-color: var(--neutral-fill-rest-active);
+      transform: scale(0.96);
+    }
+
+    .about-footer {
       display: flex;
       align-items: center;
-      height: 30px;
-      margin: 0 -8px;
-      padding: 0 16px;
-      transition: background-color 0.08s ease;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 52px;
     }
 
-    .about-card .about-row:hover {
-      background-color: var(--neutral-fill-hover);
+    .btn.about-github-link {
+      margin: 0;
+      padding: 0 14px;
+      gap: 8px;
+      white-space: nowrap;
     }
 
-    .about-card .about-row:active {
-      background-color: var(--neutral-fill-hover-active);
-    }
-
-    .about-card .about-row a {
-      flex: 1;
-      color: var(--accent-foreground-rest);
-      text-decoration: none;
-      /* 行的 hover 衬底已由 .about-row 提供，去掉链接自身的 hover 底色，避免双层 */
-      background-color: transparent;
-    }
-
-    .about-card .about-row a:hover {
-      background-color: transparent;
+    .about-github-link svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
     #inner {
@@ -3380,6 +3475,8 @@
     .manage-option,
     .update-split-btn,
     .update-skip-item,
+    .about-credit-link,
+    .about-link,
     .form-row .custom-select-display,
     .settings-nav-row > span,
     .settings-nav-chevron,
@@ -3403,6 +3500,8 @@
       .manage-option,
       .update-split-btn,
       .update-skip-item,
+      .about-credit-link,
+      .about-link,
       .form-row .custom-select-display,
       .settings-nav-row > span,
       .settings-nav-chevron,
@@ -3423,6 +3522,8 @@
       .manage-option:active,
       .update-split-btn:has(> :active),
       .update-skip-item:active,
+      .about-credit-link:active,
+      .about-link:active,
       .form-row .custom-select-display:active,
       .quicklink-item:active,
       .settings-nav-row:active > span,
@@ -4172,9 +4273,13 @@
 
     <!-- 关于弹窗 -->
     <div id="modal-about" class="modal-overlay">
-      <div class="modal-dialog about-dialog">
-        <div class="modal-header" data-i18n="aboutTitle">关于 Litestart</div>
-        <p style="margin: 0; opacity: 0.7; font-size: 13px;" data-i18n="litever">版本 27.0.221 | 更新时间：2026-12-06</p><br>
+      <div class="modal-dialog about-dialog" role="dialog" aria-modal="true" aria-label="关于 Litestart" data-i18n-aria="aboutTitle">
+        <div class="about-hero">
+          <img class="about-icon" src="img/icon.svg" alt="Litestart" width="76" height="76" draggable="false">
+          <h2 class="about-name">Litestart</h2>
+          <p class="about-desc" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
+          <p class="about-version" data-i18n="litever">版本 27.0.221 | 更新时间：2026-12-06</p>
+        </div>
 
         <!-- 可用更新提示框 -->
         <div id="update-notice" class="update-notice" style="display: none;">
@@ -4192,7 +4297,7 @@
             <span class="update-split-sep" aria-hidden="true"></span>
             <button type="button" id="update-split-toggle" class="update-split-toggle"
                     aria-haspopup="true" aria-expanded="false" aria-controls="update-skip-menu">
-                            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
                 <path d="M2.22 4.47a.75.75 0 0 1 1.06 0L6 7.19l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L2.22 5.53a.75.75 0 0 1 0-1.06z"/>
               </svg>
             </button>
@@ -4203,29 +4308,24 @@
           </div>
         </div>
 
-        <div class="modal-text" style="line-height: 1.8;">
-          <p style="margin: 0 0 4px 0;" data-i18n="aboutDesc">一个简洁、快速的浏览器起始页。</p>
-
-          <!-- 开发者卡片：一位开发者一行 -->
-          <div class="settings-card-title" data-i18n="developers">开发者</div>
-          <div class="settings-card about-card">
-            <div class="about-row"><a href="https://xingyuefox.pages.dev" target="_blank" rel="noopener" data-i18n="xingyuefox">星月_Fox</a></div>
-            <div class="about-row"><a href="https://raku404.com/" target="_blank" rel="noopener" data-i18n="AomiRaku">羽梦千景</a></div>
-          </div>
-
-          <!-- 相关链接卡片 -->
-          <div class="settings-card-title" style="margin-top: 12px;" data-i18n="relatedLinks">相关链接</div>
-          <div class="settings-card about-card">
-            <div class="about-row"><a href="https://github.com/XingYueFox/Litestart" target="_blank" rel="noopener" data-i18n="repoAddress">在 GitHub 中查看</a></div>
-            <div class="about-row"><a href="https://github.com/XingYueFox/Litestart/blob/main/docs/legal/PRIVACY_POLICY.md" target="_blank" rel="noopener" data-i18n="cookieNotice">隐私政策</a></div>
-            <div class="about-row"><a href="https://github.com/XingYueFox/Litestart/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="license">开源协议</a></div>
-            <div class="about-row"><a href="https://github.com/XingYueFox/Litestart/issues" target="_blank" rel="noopener" data-i18n="helpFeedback">帮助&反馈</a></div>
+        <div class="about-meta">
+          <p class="about-credits"><span data-i18n="developersLabel">开发者：</span><a class="about-credit-link" href="https://xingyuefox.pages.dev" target="_blank" rel="noopener" data-i18n="xingyuefox">星月_Fox</a> &amp; <a class="about-credit-link" href="https://raku404.com/" target="_blank" rel="noopener" data-i18n="AomiRaku">羽梦千景</a></p>
+          <p class="about-license-note" data-i18n="aboutLicenseNotice">本开源项目采用 Apache License 2.0 协议</p>
+          <div class="about-links">
+            <a class="about-link" href="https://github.com/XingYueFox/Litestart/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="license">开源协议</a>
+            <a class="about-link" href="https://github.com/XingYueFox/Litestart/blob/main/docs/legal/PRIVACY_POLICY.md" target="_blank" rel="noopener" data-i18n="cookieNotice">隐私政策</a>
+            <a class="about-link" href="https://github.com/XingYueFox/Litestart/issues" target="_blank" rel="noopener" data-i18n="helpFeedback">帮助&反馈</a>
           </div>
         </div>
-        <div class="modal-footer">
-          <div class="modal-footer-right">
-            <button type="button" id="btn-about-close" class="btn btn-secondary" data-i18n="close">关闭</button>
-          </div>
+
+        <div class="about-footer">
+          <a class="btn btn-secondary about-github-link" href="https://github.com/XingYueFox/Litestart" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            <span data-i18n="repoAddress">在 GitHub 中查看</span>
+          </a>
+          <button type="button" id="btn-about-close" class="btn btn-primary" data-i18n="close">关闭</button>
         </div>
       </div>
     </div>
