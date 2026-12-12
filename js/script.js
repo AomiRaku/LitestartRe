@@ -1,4 +1,4 @@
-const APP_VERSION = '27.0.221';      // 发行版本
+const APP_VERSION = '27.0.249';      // 发行版本
 const GITHUB_REPO = 'XingYueFox/Litestart';
 
 const logos = {
@@ -71,7 +71,7 @@ const i18nData = {
     aboutDesc: '一个简洁、快速的浏览器起始页。',
     developersLabel: '开发者：',
     aboutLicenseNotice: '本开源项目采用 Apache License 2.0 协议',
-    litever: '版本 27.0.221 | 更新时间：2026-12-06',
+    litever: '版本 27.0.249 | 更新时间：2026-12-12',
     searchPlaceholder: '今天想用 {name} 搜索什么？',
     searchPlaceholderNight: '今晚想用 {name} 搜索什么？',
     searchPlaceholderAprilFool: '哼！今天你什么都别想搜！',
@@ -255,7 +255,7 @@ const i18nData = {
     aboutDesc: '一個簡潔、快速的瀏覽器起始頁。',
     developersLabel: '開發者：',
     aboutLicenseNotice: '本開源專案採用 Apache License 2.0 授權',
-    litever: '版本 27.0.221 | 更新時間：2026-12-06',
+    litever: '版本 27.0.249 | 更新時間：2026-12-12',
     searchPlaceholder: '今天想用 {name} 搜尋什麼？',
     searchPlaceholderNight: '今晚想用 {name} 搜尋什麼？',
     searchPlaceholderAprilFool: '哼！今天你什麼都別想搜！',
@@ -425,7 +425,7 @@ const i18nData = {
     aboutDesc: 'A simple and fast browser start page.',
     developersLabel: 'Developers: ',
     aboutLicenseNotice: 'Licensed under the Apache License 2.0',
-    litever: 'Version 27.0.221 | Updated: 2026-12-06',
+    litever: 'Version 27.0.249 | Updated: 2026-12-12',
     searchPlaceholder: 'What do you want to search with {name} today?',
     searchPlaceholderNight: 'What do you want to search with {name} tonight?',
     searchPlaceholderAprilFool: "Hmph! You're not searching anything today!",
@@ -595,7 +595,7 @@ const i18nData = {
     aboutDesc: 'シンプルで高速なブラウザスタートページです。',
     developersLabel: '開発者：',
     aboutLicenseNotice: 'Apache License 2.0 のもとで公開されています',
-    litever: 'バージョン 27.0.221 | 更新日: 2026-12-06',
+    litever: 'バージョン 27.0.249 | 更新日: 2026-12-12',
     searchPlaceholder: '今日は {name} で何を検索しますか？',
     searchPlaceholderNight: '今夜は {name} で何を検索しますか？',
     searchPlaceholderAprilFool: 'ふん！今日は何も検索させてあげない！',
@@ -765,7 +765,7 @@ const i18nData = {
     aboutDesc: 'Простая и быстрая страница запуска браузера.',
     developersLabel: 'Разработчики: ',
     aboutLicenseNotice: 'Распространяется по лицензии Apache License 2.0',
-    litever: 'Версия 27.0.221 | Обновлено: 2026-12-06',
+    litever: 'Версия 27.0.249 | Обновлено: 2026-12-12',
     searchPlaceholder: 'Что поищем сегодня через {name}?',
     searchPlaceholderNight: 'Что поищем вечером через {name}?',
     searchPlaceholderAprilFool: 'Хм! Сегодня ты ничего не найдёшь!',
