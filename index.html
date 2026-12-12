@@ -76,7 +76,9 @@
       --btn-danger-color: #d13438;   /* 危险/删除操作文字色 */
       --btn-danger-hover: #fde8e8;   /* 危险按钮 Hover 背景 */
       --neutral-fill-rest: rgba(0, 0, 0, 0.04);   /* 按钮常规浅灰填充 */
+      --neutral-fill-rest-active: rgba(0, 0, 0, 0.02);   /* 浅灰填充按下态 */
       --neutral-fill-hover: rgba(0, 0, 0, 0.11);   /* 按钮 Hover 填充 */
+      --neutral-fill-hover-active: rgba(0, 0, 0, 0.07);   /* Hover 填充按下态 */
 
       /* ===== 建议列表语义色 ===== */
       --suggestion-footer-color: #0078d4;
@@ -127,7 +129,9 @@
         --placeholder-color: #8f8f8f;
 
         --neutral-fill-rest: rgba(255, 255, 255, 0.06);
+        --neutral-fill-rest-active: rgba(255, 255, 255, 0.03);
         --neutral-fill-hover: rgba(255, 255, 255, 0.16);
+        --neutral-fill-hover-active: rgba(255, 255, 255, 0.10);
 
         --shadow16: 0 0 2px rgba(0, 0, 0, 0.24), 0 0 16px rgba(0, 0, 0, 0.28);
 
@@ -734,6 +738,11 @@
       background-color: var(--neutral-fill-rest);
     }
 
+    .setting-row:has(> .custom-select-wrapper):active,
+    .setting-row:has(> .custom-select-wrapper):has(.custom-select-display.active):active {
+      background-color: var(--neutral-fill-rest-active);
+    }
+
     /* 行内下拉置灰时，同行左侧标签一起变灰（与旧「标题置灰」行为一致） */
     .setting-row:has(.custom-select-display.disabled) > .setting-label-group {
       opacity: 0.3;
@@ -798,6 +807,10 @@
 
     .custom-select-option:hover {
       background-color: var(--neutral-fill-hover);
+    }
+
+    .custom-select-option:not(.disabled):active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     .custom-select-option.selected {
@@ -1278,6 +1291,10 @@
       background-color: var(--neutral-fill-rest);
     }
 
+    .setting-row > .settings-nav-row:active {
+      background-color: var(--neutral-fill-rest-active);
+    }
+
     .settings-nav-row {
       display: flex;
       align-items: center;
@@ -1302,6 +1319,10 @@
     /* 整行悬停底色：负外边距让底色铺满卡片宽度 */
     .settings-nav-row:hover {
       background-color: var(--neutral-fill-rest);
+    }
+
+    .settings-nav-row:active {
+      background-color: var(--neutral-fill-rest-active);
     }
 
     .settings-nav-row > span {
@@ -1620,10 +1641,15 @@
       height: 30px;
       margin: 0 -8px;
       padding: 0 16px;
+      transition: background-color 0.08s ease;
     }
 
     .about-card .about-row:hover {
       background-color: var(--neutral-fill-hover);
+    }
+
+    .about-card .about-row:active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     .about-card .about-row a {
@@ -2346,6 +2372,10 @@
       background-color: var(--neutral-fill-rest);
     }
 
+    .context-menu-item:active {
+      background-color: var(--neutral-fill-rest-active);
+    }
+
     /* 删除项：文字与图标用危险色，悬停底色与其它项一致 */
     .context-menu-item[data-action="delete"] {
       color: var(--btn-danger-color);
@@ -2357,6 +2387,11 @@
       background-color: var(--neutral-fill-hover);
       color: var(--accent-foreground-rest);
       font-weight: 600;
+    }
+
+    .context-menu-item.selected:active,
+    .context-menu-item[aria-current="true"]:active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     .context-menu-item.selected svg,
@@ -2906,6 +2941,10 @@
     background-color: var(--neutral-fill-hover);
     }
 
+    .waffle-menu-item:active {
+      background-color: var(--neutral-fill-hover-active);
+    }
+
     .waffle-menu-item > * {
       transition: transform 0.08s ease;
     }
@@ -2951,19 +2990,24 @@
       transition: background-color 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
     }
 
-    .manage-option:active {
-      transform: scale(0.98);
-    }
-
     /* 悬停用较淡的一档 */
     .manage-option:hover {
       background-color: var(--neutral-fill-rest);
+    }
+
+    .manage-option:active {
+      background-color: var(--neutral-fill-rest-active);
+      transform: scale(0.98);
     }
 
     /* 选中态：用更明显的一档，保证"当前选择"比临时划过更突出（深浅主题都成立）；
        这条写在 :hover 之后且特异性相同，所以选中项被划过时仍保持选中色 */
     .manage-option[aria-selected="true"] {
       background-color: var(--neutral-fill-hover);
+    }
+
+    .manage-option[aria-selected="true"]:active {
+      background-color: var(--neutral-fill-hover-active);
     }
 
     /* 左侧选中指示条 */
@@ -3165,6 +3209,7 @@
     }
 
     .update-skip-item:active {
+      background-color: var(--neutral-fill-rest-active);
       transform: scale(0.97);
     }
     /* ===== 设置面板内的二级页面（背景 / 布局） ===== */

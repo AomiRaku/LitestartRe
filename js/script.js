@@ -2558,7 +2558,9 @@ let previewDropKey = null;//实时预览的落点键，避免同一位置重复�
       '--switch-knob-bg': dark ? darkT(13) : c('surfaceContainerLow'),
       // 按钮/选项的悬停填充：onSurface 带透明度叠在任意底色上，色相跟随当前配色
       '--neutral-fill-hover': c('onSurface') + '1C',
+      '--neutral-fill-hover-active': c('onSurface') + '12',
       '--neutral-fill-rest': c('onSurface') + '0D',
+      '--neutral-fill-rest-active': c('onSurface') + '07',
       // 面板底色：与卡片反向取值，保证「卡片浮于面板之上」——
       // 深色下面板比卡片暗一档（符合 M3 海拔越高越亮的规范），浅色下保持卡片更浅的现有观感
       '--settings-panel-bg': dark ? darkT(16) : tintC('surfaceContainerHigh', 10),
