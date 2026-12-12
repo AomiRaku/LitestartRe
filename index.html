@@ -300,16 +300,19 @@
       transition: background-color 0.08s ease, transform 0.12s ease;
     }
 
-    /* 悬停或菜单展开时恢复完整圆角，与相邻的时间显示分开 */
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle:hover,
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle.active {
-      border-radius: 8px;
+    body.bg-enabled[data-enhanced-visibility="true"] #waffle {
+      transition: background-color 0.08s ease, border-radius 0.12s ease, transform 0.12s ease;
     }
 
-    /* 九点菜单与时间显示相邻：相接的一侧内角收小 */
-    body.bg-enabled[data-enhanced-visibility="true"] #waffle {
+    /* 九点菜单与时间显示相邻：相接一侧内角收小 */
+    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active) {
       border-radius: 8px 3px 3px 8px;
-      transition: background-color 0.08s ease, border-radius 0.12s ease, transform 0.12s ease;
+    }
+
+    /* 悬停或菜单展开时恢复完整圆角 */
+    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active):hover,
+    body.bg-enabled[data-enhanced-visibility="true"] #waffle:has(+ #time-display.active).active {
+      border-radius: 8px;
     }
 
     body.bg-enabled[data-enhanced-visibility="true"] .header-button:hover {
