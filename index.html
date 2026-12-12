@@ -22,8 +22,13 @@
       --fill-popup-color: #ffffff;   /* 下拉菜单/弹窗主背景色；※ 与 --neutral-layer-floating 同值（浅色/深色均是） */
       --neutral-layer-floating: #ffffff;   /* 浮动层背景色 (搜索框/图标) */
       --neutral-layer-floating-hover: #f5f5f5;   /* 浮动层悬停底色：浅色略深 */
-      /* 无背景时浮动层（搜索框、快速链接图标）的固定底色，不参与动态取色 */
+      /* 无背景浅色模式下搜索框与建议面板的固定底色 */
       --plain-floating-bg: #ffffff;
+      /* 无背景浅色模式下搜索框固定悬停底色 */
+      --plain-search-hover-bg: #fbfbfb;
+      /* 无背景浅色模式下快速链接底色与悬停底色 */
+      --plain-quicklink-bg: #ffffff;
+      --plain-quicklink-hover-bg: #f5f5f5;
       --search-box-hover-bg: #fbfbfb;   /* 搜索框悬停底色：比浮动层更弱 */
       --modal-bg: #ffffff;   /* ※ 深色下比卡片更暗一档，与上面几个不同值 */
       --settings-panel-bg: #EEEEEE;   /* ※ 与 --btn-secondary-bg 同值（浅色 #EEEEEE / 深色不同） */
@@ -41,6 +46,10 @@
       --settings-thumb-border: #d4d4d4;   /* ※ 与 --settings-card-border 同值（浅色/深色均是） */
       --input-border: #e8e8e8;
       --input-border-focus: #808080;
+      --input-rest-bg: #f0f0f0;
+      --input-hover-bg: #F2F2F2;
+      --input-focus-bg: #f0f0f0;
+      --input-focus-border: #808080;
 
       /* ===== 文字 ===== */
       --neutral-foreground-rest: #262626;   /* 主文本颜色 (深灰色) */
@@ -56,7 +65,13 @@
       --accent-foreground-invert: #f0f0f0;  /* 反色强调色 */
 
       /* ===== 按钮与交互填充 ===== */
+      --btn-primary-bg: #262320;
+      --btn-primary-text: #f0f0f0;
+      --btn-primary-hover: #3a3733;
       --btn-secondary-bg: #EEEEEE;   /* 次级按钮背景 */
+      --btn-secondary-text: #262626;
+      --btn-secondary-hover: #e0e0e0;
+      --md-hue-thumb: #262320;
       --switch-knob-bg: #ffffff;   /* 开关手柄底色（= 卡片底色） */
       --btn-danger-color: #d13438;   /* 危险/删除操作文字色 */
       --btn-danger-hover: #fde8e8;   /* 危险按钮 Hover 背景 */
@@ -101,6 +116,9 @@
         --neutral-layer-floating: #2b2b2b;
         --neutral-layer-floating-hover: #333333;   /* 深色略浅 */
         --plain-floating-bg: #2b2b2b;
+        --plain-search-hover-bg: #2f2f2f;
+        --plain-quicklink-bg: #2b2b2b;
+        --plain-quicklink-hover-bg: #333333;
         --search-box-hover-bg: #2f2f2f;
         
         --neutral-foreground-rest: #f5f5f5;
@@ -124,8 +142,14 @@
 
         --accent-foreground-rest: #ffffff;       /* 强调色 */
         --accent-foreground-hover: #E0E0E0;      /* 第二强调色 */
-        --accent-foreground-invert: #000000;   /* 反色强调色！！！ */
+        --accent-foreground-invert: #000000;     /* 反色强调色 */
+        --btn-primary-bg: #ffffff;
+        --btn-primary-text: #000000;
+        --btn-primary-hover: #E0E0E0;
         --btn-secondary-bg: #3a3a3a;             /* 次级按钮背景 */
+        --btn-secondary-text: #f5f5f5;
+        --btn-secondary-hover: #454545;
+        --md-hue-thumb: #ffffff;
         --switch-knob-bg: #2b2b2b;
 
         --settings-panel-bg: #242424;
@@ -138,6 +162,10 @@
         --settings-thumb-border: #3d3d3d;
       --input-border: #333333;
       --input-border-focus: #999999;
+      --input-rest-bg: #282828;
+      --input-hover-bg: #3a3a3a;
+      --input-focus-bg: #202020;
+      --input-focus-border: #999999;
 
         --enhanced-visibility-bg: rgba(0, 0, 0, 0.45);
         --enhanced-visibility-bg-hover: rgba(0, 0, 0, 0.65);
@@ -262,16 +290,6 @@
     body.bg-enabled #background-container,
     body.bg-enabled #bg-overlay {
       display: block;
-    }
-
-    /* 浅色模式 + 有壁纸时，Logo 用深灰色 */
-    body.bg-enabled {
-      --logo-color: #737373;
-    }
-
-    /* 暗色模式 + 有壁纸时，Logo 保持白色 */
-    :root[data-theme="dark"] body.bg-enabled {
-      --logo-color: #f0f0f0;
     }
 
     /* ===== 按钮、窗口、搜索框等元素的过渡动画 ===== */
@@ -1384,8 +1402,6 @@
       color: var(--settings-text-secondary);
     }
 
-    .md-swatch-custom::after { display: none; }
-
     .md-swatch-custom svg {
       width: 18px;
       height: 18px;
@@ -1638,8 +1654,7 @@
       -webkit-user-select: none;
     }
 
-    /* 首帧即按最终状态隐藏 Logo：它占网格第 2 行，晚隐藏会让搜索框先偏下再上移 */
-    html[data-logo-hidden] #logo,
+    /* 搜索框隐藏时同步隐藏 Logo */
     html[data-search-hidden="true"] #logo {
       display: none;
     }
@@ -1758,9 +1773,9 @@
       background-color: var(--search-box-hover-bg);
     }
 
-    /* 无背景时改用固定色的对应档 */
+    /* 无背景浅色模式下改用固定悬停底色 */
     :root[data-theme="light"] body:not(.bg-enabled) #fakebox:hover:not(:focus-within) {
-      background-color: var(--search-box-hover-bg);
+      background-color: var(--plain-search-hover-bg);
     }
 
 
@@ -1848,8 +1863,8 @@
       box-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
     }
 
-    /* 有壁纸并开启增强可见性时，壁纸内容复杂，搜索框叠加一层阴影提升层次 */
-    body[data-enhanced-visibility="true"] #search-container #fakebox {
+    /* 开启背景与增强可见性时搜索框阴影 */
+    body.bg-enabled[data-enhanced-visibility="true"] #fakebox {
       box-shadow: var(--search-box-shadow-enhanced);
     }
 
@@ -2047,19 +2062,6 @@
       display: none;
     }
 
-    /* 首帧占位：行数由 early.js 预置，渲染完成后该属性被移除 */
-    html[data-quicklinks-lines] ntp-quicklinks[rows="0"] {
-      display: flex;
-      visibility: hidden;
-    }
-
-    html[data-quicklinks-lines="0"] ntp-quicklinks[rows="0"] { height: 60px; }
-    html[data-quicklinks-lines="1"] ntp-quicklinks[rows="0"] { height: 73px; }
-    html[data-quicklinks-lines="2"] ntp-quicklinks[rows="0"] { height: 156px; }
-    html[data-quicklinks-lines="3"] ntp-quicklinks[rows="0"] { height: 239px; }
-    html[data-quicklinks-lines="4"] ntp-quicklinks[rows="0"] { height: 322px; }
-    html[data-quicklinks-lines="5"] ntp-quicklinks[rows="0"] { height: 405px; }
-
     .quicklink-item {
       position: relative;
       /* 内部光晕需要裁在胶囊圆角内 */
@@ -2126,16 +2128,19 @@
       background-color: var(--neutral-layer-floating-hover);
     }
 
+    /* 无背景浅色且启用配色时，快速链接使用独立层级底色 */
+    :root[data-theme="light"][data-md-color="on"] body:not(.bg-enabled) .quicklink-item {
+      background-color: var(--plain-quicklink-bg);
+    }
+
+    :root[data-theme="light"][data-md-color="on"] body:not(.bg-enabled) .quicklink-item:hover,
+    :root[data-theme="light"][data-md-color="on"] body:not(.bg-enabled) .quicklink-item.menu-open {
+      background-color: var(--plain-quicklink-hover-bg);
+    }
+
     /* 点击后短暂冷却：按下动画播完不立刻回到指针光晕 */
     .quicklink-item.glow-cooldown:not(:active)::before {
       opacity: 0;
-    }
-
-
-      to {
-        opacity: 0;
-        transform: scale(4);
-      }
     }
 
     /* 图标内部元素同样不参与文字选中 */
@@ -2547,9 +2552,8 @@
       width: 100%;
       height: 36px;
       border-radius: 6px;
-      /* 描边比其它控件略粗（3px），颜色用最淡的一档（比 --modal-border 还浅） */
       border: 3px solid var(--input-border);
-      background-color: var(--settings-card-hover);
+      background-color: var(--input-rest-bg);
       color: var(--neutral-foreground-rest);
       padding: 0 10px;
       font-size: 14px;
@@ -2560,43 +2564,10 @@
 
     /* 悬停变色(选中时不生效) */
     .input:hover:not(:focus) {
-      background-color: var(--input-bg);
-    }
-
-    .input:focus {
-      /* 聚焦只换描边色，粗细由常规态决定；用专用变量以免抬高特异性 */
-      border-color: var(--input-border-focus);
-    }
-
-    /* ===== 深色主题下的输入框配色 =====
-       与浅色镜像：常规比按钮更暗、hover 变亮到按钮色、聚焦落到原 hover 档。
-       只覆盖输入框，不动其它控件与变量
-       注意：MD 配色开启时这些硬编码灰会被 --input-* 系列覆盖（见下方 MD 段），
-       这里保留 var(...) 回退以保证关闭 MD 时观感不变 */
-    :root[data-theme="dark"] .input {
-      background-color: var(--input-rest-bg, #282828);
-    }
-
-    :root[data-theme="dark"] .input:hover:not(:focus) {
-      background-color: var(--input-hover-bg, var(--btn-secondary-bg));
-    }
-
-    :root[data-theme="dark"] .input:focus {
-      background-color: var(--input-focus-bg, var(--input-bg));
-    }
-
-    /* ===== MD 配色开启时的输入框（浅/深通用）=====
-       常规态与卡片同层，hover 抬升一档，聚焦保持最高档 + primary 描边。
-       :root 上的 data-md-color 由 MD 引擎写入，关闭 MD 时这些规则整体不生效 */
-    :root[data-md-color="on"] .input {
-      background-color: var(--input-rest-bg);
-    }
-
-    :root[data-md-color="on"] .input:hover:not(:focus) {
       background-color: var(--input-hover-bg);
     }
 
-    :root[data-md-color="on"] .input:focus {
+    .input:focus {
       background-color: var(--input-focus-bg);
       border-color: var(--input-focus-border);
     }
@@ -2652,32 +2623,29 @@
       transition: background-color 0.08s ease, filter 0.08s ease;
     }
 
-    /* 强调按钮样式
-       开启 MD 配色时由 --btn-primary-* 接管；未开启时回退到原有强调色变量 */
+    /* 强调按钮样式 */
     .btn-primary {
-      background-color: var(--btn-primary-bg, var(--accent-foreground-rest));
-      color: var(--btn-primary-text, var(--accent-foreground-invert));
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
       border: 1px solid transparent;
-
     }
 
     .btn-primary:hover {
-      background-color: var(--btn-primary-hover, var(--accent-foreground-hover));
+      background-color: var(--btn-primary-hover);
       filter: none;
     }
 
-    /* 次级按钮样式：常态无底色，hover 时才显示底色 */
+    /* 次级按钮样式：常态无底色，hover 时显示底色 */
     .btn-secondary {
       background-color: transparent;
-      color: var(--btn-secondary-text, var(--neutral-foreground-rest));
+      color: var(--btn-secondary-text);
     }
 
     .btn-secondary:hover {
-      background-color: var(--btn-secondary-hover, var(--modal-border));
+      background-color: var(--btn-secondary-hover);
     }
 
-    /* 背景设置的「选择文件 / 编辑自定义链接」：与「编辑自定义搜索引擎」同款样式
-       （36px 高、13px 字号、灰底、同 hover），仅尺寸随弹性行收缩 */
+    /* 背景设置的「选择文件 / 编辑自定义链接」 */
     #wallpaper-file-row .btn {
       height: 36px;
       padding: 0 12px;
@@ -2688,11 +2656,6 @@
 
     #wallpaper-file-row .btn:hover {
       background-color: var(--modal-border);
-    }
-
-    :root[data-theme="dark"] .btn-secondary {
-      /* 与下拉框、编辑按钮共用 --btn-secondary-bg */
-      padding: 0 20px 1px 20px;
     }
 
     .btn-danger {
@@ -2751,6 +2714,7 @@
       #fakebox { height: 32px; }
       #suggestions-box { top: 36px; }
       #fakebox #placeholder { font-size: 12px; line-height: 16px; }
+      #search-input { left: 38px; font-size: 12px; }
       #fakebox svg { width: 16px; height: 16px; }
       #logo-icon { width: 48px; height: 48px; }
       #logo-text { display: none; }
@@ -2795,27 +2759,6 @@
       opacity: 0.35;
       transform: scale(0.92);
       transition: opacity 0.15s, transform 0.15s;
-    }
-
-    /* 落点提示：一条竖线。鼠标在目标项左半 → 插到它前面（线在左），
-       右半 → 插到它后面（线在右），落点与实际插入位置一致。 */
-    .quicklink-item.drag-over::before {
-      content: '';
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      width: 2px;
-      border-radius: 1px;
-      background-color: var(--accent-foreground-rest);
-      pointer-events: none;
-    }
-
-    .quicklink-item.drag-over[data-drop="before"]::before {
-      left: calc(var(--quicklink-gap, 18px) / -2);
-    }
-
-    .quicklink-item.drag-over[data-drop="after"]::before {
-      right: calc(var(--quicklink-gap, 18px) / -2);
     }
 
     /* ===== 工具提示(Tooltip)样式 ===== */
@@ -2863,13 +2806,14 @@
 
     /* 个人资料菜单配置 */
     #popover-waffle {
-    left: 0;
-    width: 340px;
-    padding: 0;
-    background-color: var(--settings-panel-bg);
-    /* 纯平风格：去掉描边，层次由 .popover-panel 的 box-shadow 承担 */
-    border: 1px solid transparent;
-    border-radius: 12px;
+      left: 0;
+      width: 340px;
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--settings-panel-bg);
+      /* 纯平风格：去掉描边，层次由 .popover-panel 的 box-shadow 承担 */
+      border: 1px solid transparent;
+      border-radius: 12px;
     }
 
     /* 菜单项分组：与设置面板的卡片同款底色与圆角 */
@@ -3026,12 +2970,6 @@
       color: var(--settings-text-secondary);
     }
 
-    /* 暂时忽略后的提示文字 */
-    .update-notice-skip-tip {
-      margin-left: 6px;
-      opacity: 0.85;
-    }
-
     /* ===== 拆分按钮：左侧主操作 + 右侧下拉箭头 ===== */
     .update-split-btn {
       display: flex;
@@ -3039,7 +2977,7 @@
       flex: 0 0 auto;
       height: 28px;
       border-radius: 6px;
-      background-color: var(--accent-foreground-rest);
+      background-color: var(--btn-primary-bg);
       overflow: hidden;
     }
 
@@ -3053,29 +2991,22 @@
       font-size: 13px;
       font-weight: 500;
       line-height: 1;
-      color: var(--accent-foreground-invert);
+      color: var(--btn-primary-text);
       text-decoration: none;
       white-space: nowrap;
       transition: background-color 0.08s ease;
     }
 
     .update-split-main:hover {
-      background-color: rgba(0, 0, 0, 0.10);
-    }
-
-    :root[data-theme="dark"] .update-split-main:hover {
-      background-color: rgba(255, 255, 255, 0.16);
+      background-color: var(--btn-primary-hover);
     }
 
     /* 竖分隔线：夹在「下载」与下拉按钮之间，不占两侧按钮的宽度 */
     .update-split-sep {
       flex: 0 0 1px;
       align-self: stretch;
-      background-color: rgba(0, 0, 0, 0.18);
-    }
-
-    :root[data-theme="dark"] .update-split-sep {
-      background-color: rgba(255, 255, 255, 0.22);
+      background-color: var(--btn-primary-text);
+      opacity: 0.2;
     }
 
     .update-split-toggle {
@@ -3086,17 +3017,13 @@
       padding: 0;
       border: none;
       background-color: transparent;
-      color: var(--accent-foreground-invert);
+      color: var(--btn-primary-text);
       cursor: pointer;
       transition: background-color 0.08s ease;
     }
 
     .update-split-toggle:hover {
-      background-color: rgba(0, 0, 0, 0.10);
-    }
-
-    :root[data-theme="dark"] .update-split-toggle:hover {
-      background-color: rgba(255, 255, 255, 0.16);
+      background-color: var(--btn-primary-hover);
     }
 
     .update-split-toggle svg {
@@ -3259,8 +3186,9 @@
       border-radius: 0;
     }
 
-    /* 预览图：与提示层叠放，透明度变化做渐入渐出 */
-    .wallpaper-preview-box img {
+    /* 预览媒体：与提示层叠放，透明度变化做渐入渐出 */
+    .wallpaper-preview-box img,
+    .wallpaper-preview-box video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -3331,7 +3259,7 @@
             <span class="time-date"></span>
           </div>
           <!-- 左侧菜单 -->
-          <div id="popover-waffle" class="popover-panel" style="background-color: var(--settings-panel-bg); padding: 0; overflow: hidden;">
+          <div id="popover-waffle" class="popover-panel">
             <div class="settings-header">
               <h2 class="settings-title">Litestart</h2>
             </div>
@@ -3372,7 +3300,7 @@
               <div class="settings-card">
                 <!-- 标题与跳转合并：整行可点，进入布局设置二级页 -->
                 <div class="layout-presets">
-                  <div class="preset-card" data-layout-val="inspirational" id="preset-inspirational">
+                  <div class="preset-card" data-layout-val="inspirational">
                     <div class="preset-thumb">
                       <div class="preset-thumb-box" style="bottom: 30px"></div>
                       <div class="preset-thumb-dots" style="top: 26px">
@@ -3381,7 +3309,7 @@
                     </div>
                     <span class="preset-card-label" data-i18n="inspirational">展望</span>
                   </div>
-                  <div class="preset-card" data-layout-val="focused" id="preset-focused">
+                  <div class="preset-card" data-layout-val="focused">
                     <div class="preset-thumb">
                       <div class="preset-thumb-logo" style="top: 10px"></div>
                       <div class="preset-thumb-box" style="bottom: 22px"></div>
@@ -3391,7 +3319,7 @@
                     </div>
                     <span class="preset-card-label" data-i18n="focused">聚焦</span>
                   </div>
-                  <div class="preset-card" data-layout-val="appreciate" id="preset-appreciate">
+                  <div class="preset-card" data-layout-val="appreciate">
                     <div class="preset-thumb">
                       <div class="preset-thumb-dots" style="bottom: 6px">
                         <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -4046,7 +3974,6 @@
             <div class="update-notice-title" data-i18n="updateAvailable">可用更新</div>
             <div class="update-notice-version">
               <span>Litestart <span id="update-version-text"></span></span>
-              <span id="update-skip-tip" class="update-notice-skip-tip" style="display: none;"></span>
             </div>
           </div>
           <!-- 拆分按钮：左侧下载，右侧下拉箭头 -->

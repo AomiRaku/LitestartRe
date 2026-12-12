@@ -11,13 +11,6 @@
     "newtab": "index.html"
   },
 
-  "web_accessible_resources": [
-    {
-      "resources": ["img/*"],
-      "matches": ["<all_urls>"]
-    }
-  ],
-
   "background": {
     "service_worker": "js/background.js"
   },
