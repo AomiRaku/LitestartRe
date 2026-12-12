@@ -556,16 +556,13 @@
       box-sizing: border-box;
     }
 
-    /* 同一卡片内部的上下分块：块与块之间留出与卡片间距一致的 10px。
-       用 padding-top 而非 margin：.settings-nav-row 的 hover 负外边距会吃掉 margin，
-       导致视觉间距变小。用 padding 可保证无论 hover 与否都是精确的 10px。 */
     /* 设置卡片样式 */
     .settings-card {
       background-color: var(--settings-card-bg);
       border: none;
       border-radius: 8px;
       /* 左右由子元素统一提供 12px，行可铺满整宽 */
-      padding: 12px 0;
+      padding: 6px 0;
       overflow: hidden;
       box-sizing: border-box;
     }
@@ -641,9 +638,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: background-color 0.08s ease, border-color 0.08s ease;
+      transition: background-color 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
       user-select: none;
       box-sizing: border-box;
+    }
+
+    .form-row .custom-select-display:active {
+      transform: scale(0.97);
     }
 
     .custom-select-display:hover {
@@ -713,6 +714,14 @@
     .setting-row:has(> .custom-select-wrapper) {
       cursor: pointer;
       transition: background-color 0.08s ease;
+    }
+
+    .setting-row:has(> .custom-select-wrapper) > * {
+      transition: transform 0.08s ease;
+    }
+
+    .setting-row:has(> .custom-select-wrapper):active > * {
+      transform: scale(0.98);
     }
 
     /* 悬停：整行铺底，与跳转行一致 */
@@ -824,7 +833,7 @@
       justify-content: space-between;
       box-sizing: border-box;
       width: 100%;
-      min-height: 40px;
+      min-height: 38px;
       margin: 0;
       padding: 0 12px;
       border-radius: 0;
@@ -969,13 +978,11 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background-color: var(--input-bg);        /* 凹槽底色 */
-      margin: 0 12px 0;
+      margin: 0 12px 6px;
     }
 
-    /* 主题滑块紧跟颜色分块时留出 6px 空隙。颜色按钮带 -4px 负 margin（用于 hover 顶到卡片边缘），
-       这里用 10px + 4px 补偿。 */
     .settings-card > .settings-subblock + .theme-switch {
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
     /* 滑块：由 idx-N 类驱动位移，切换时平滑滑动
@@ -1027,7 +1034,11 @@
       font-family: inherit;
       font-size: 13px;
       cursor: pointer;
-      transition: border-color 0.08s, background-color 0.08s;
+      transition: border-color 0.08s, background-color 0.08s, transform 0.08s ease;
+    }
+
+    .theme-option:active {
+      transform: scale(0.96);
     }
 
     /* 选中态的背景由 .theme-switch::before 那块滑块承担 */
@@ -1078,7 +1089,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background-color: var(--input-bg);
-      margin: 0 12px 8px;
+      margin: 6px 12px 6px;
     }
 
     /* 预设的滑块：与主题模式同一套（容器 6px − padding 3px = 3px 圆角） */
@@ -1130,7 +1141,11 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: border-color 0.08s, background-color 0.08s;
+      transition: border-color 0.08s, background-color 0.08s, transform 0.08s ease;
+    }
+
+    .preset-card:active {
+      transform: scale(0.96);
     }
 
     /* 悬停一律加深 */
@@ -1225,9 +1240,13 @@
       border-radius: 6px;
       font-size: 13px;
       cursor: pointer;
-      /* 左右各缩进 12px，与卡内行内容的对齐一致，不顶到卡片边缘 */
-      margin: 8px 12px 0;
-      transition: background-color 0.08s ease;
+      /* 左右各缩进 12px，与卡内行内容的对齐一致 */
+      margin: 6px 12px;
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .icon-btn-text:active {
+      transform: scale(0.97);
     }
 
     .icon-btn-text:hover {
@@ -1245,7 +1264,7 @@
     .setting-row > .settings-nav-row {
       flex: 1 1 0%;
       min-width: 0;
-      min-height: 40px;
+      min-height: 38px;
       /* 负外边距抵消行 12px 内边距与分隔线 12px 间距：
          hover 底色左顶卡片边缘、右顶分隔线，内容位置由内边距保持 */
       margin: 0 -12px;
@@ -1259,9 +1278,6 @@
       background-color: var(--neutral-fill-rest);
     }
 
-    /* 跳转按钮：独立成行时与设置行同盒模型 */
-    /* 可点击行：悬停背景铺满面板宽度，内容缩进 24px */
-    /* 可点击行：悬停背景铺满卡片宽度，内容缩进 12px */
     .settings-nav-row {
       display: flex;
       align-items: center;
@@ -1269,7 +1285,7 @@
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      min-height: 40px;
+      min-height: 38px;
       margin: 0;
       padding: 0 12px;
       border: none;
@@ -1288,6 +1304,14 @@
       background-color: var(--neutral-fill-rest);
     }
 
+    .settings-nav-row > span {
+      transition: transform 0.08s ease;
+    }
+
+    .settings-nav-row:active > span {
+      transform: scale(0.97);
+    }
+
     .settings-nav-chevron {
       width: 12px;
       height: 12px;
@@ -1299,7 +1323,11 @@
       color: var(--settings-text-secondary);
       /* 与下拉「预置」项同一 chevron，旋转 90° 指向右侧子级 */
       transform: rotate(-90deg);
-      transition: color 0.08s ease, background-color 0.08s ease;
+      transition: color 0.08s ease, background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .settings-nav-row:active .settings-nav-chevron {
+      transform: rotate(-90deg) scale(0.92);
     }
 
     /* ===== MD3 预设色板 =====
@@ -1309,7 +1337,7 @@
        圆点 = onPrimaryContainer（tone 10/90），保证明暗对比且色调柔和。*/
     /* 卡片左右留白由子元素提供，此处与 .setting-row 同宽 */
     #md-custom-settings {
-      padding: 0 12px;
+      padding: 6px 12px;
     }
 
     .md-preset-grid {
@@ -1336,8 +1364,13 @@
       gap: 0;
       background: transparent;
       overflow: hidden;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
       /* 三色块：上格横贯整行，下两格并排；
          --swatch-c1/c2/c3 由 JS 按种子色生成后写入 */
+    }
+
+    .md-swatch:active {
+      transform: scale(0.94);
     }
 
     /* 顶部横贯色块：主题强调色 */
@@ -1506,7 +1539,7 @@
     .settings-nav-divider {
       width: 1px;
       align-self: stretch;
-      margin: 2px 12px;
+      margin: 6px 12px;
       background-color: var(--modal-border);
     }
 
@@ -1976,20 +2009,24 @@
       visibility: hidden;
       cursor: pointer;
       flex-shrink: 0;
-      transition: opacity 0.12s ease, visibility 0s linear 0.12s;
+      transition: opacity 0.12s ease, visibility 0s linear 0.12s, transform 0.08s ease;
     }
 
     .suggestion-item:hover .suggestion-fill,
     .suggestion-item.selected .suggestion-fill {
       opacity: 0.9;
       visibility: visible;
-      transition: opacity 0.12s ease, visibility 0s linear 0s;
+      transition: opacity 0.12s ease, visibility 0s linear 0s, transform 0.08s ease;
     }
 
     /* 悬停与按下时显示圆形淡填充 */
     .suggestion-fill:hover,
     .suggestion-fill:active {
       background-color: var(--neutral-fill-hover);
+    }
+
+    .suggestion-fill:active {
+      transform: scale(0.92);
     }
 
     /* 历史项的删除按钮：与填入按钮同尺寸同色，仅语义不同 */
@@ -2278,6 +2315,7 @@
     /* 文字右侧保留与左右内边距相同的距离，避免长文字顶到菜单右边缘 */
     .context-menu-item > span {
       padding-right: var(--ql-menu-item-pad-x);
+      transition: transform 0.08s ease;
     }
 
     .context-menu-item svg {
@@ -2285,12 +2323,21 @@
       height: 18px;                  /* 定宽，保证各项文字左边缘对齐 */
       flex-shrink: 0;
       display: block;
-      transition: color 0.08s ease;
+      transition: color 0.08s ease, transform 0.08s ease;
     }
 
     /* 铅笔图标占位更满，尺寸略收敛以平衡视觉重量 */
     .context-menu-item[data-action="edit"] svg {
       transform: scale(0.9);
+    }
+
+    .context-menu-item:active > span,
+    .context-menu-item:active svg {
+      transform: scale(0.96);
+    }
+
+    .context-menu-item[data-action="edit"]:active svg {
+      transform: scale(0.86);
     }
 
     /* 悬停：与选项菜单（下拉项 / 管理操作列表）一致，浅一档 */
@@ -2516,7 +2563,11 @@
       background-color: transparent;
       color: var(--settings-text-primary);
       cursor: pointer;
-      transition: background-color 0.08s ease;
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .icon-preset-item:active {
+      transform: scale(0.92);
     }
 
     .icon-preset-item:hover {
@@ -2623,7 +2674,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background-color 0.08s ease, filter 0.08s ease;
+      transition: background-color 0.08s ease, filter 0.08s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
     }
 
     /* 强调按钮样式 */
@@ -2851,6 +2906,14 @@
     background-color: var(--neutral-fill-hover);
     }
 
+    .waffle-menu-item > * {
+      transition: transform 0.08s ease;
+    }
+
+    .waffle-menu-item:active > * {
+      transform: scale(0.97);
+    }
+
     .waffle-menu-item svg {
     flex-shrink: 0;
     color: var(--settings-text-primary);
@@ -2885,7 +2948,11 @@
       cursor: pointer;
       user-select: none;
       outline: none;
-      transition: background-color 0.08s ease, border-color 0.08s ease;
+      transition: background-color 0.08s ease, border-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .manage-option:active {
+      transform: scale(0.98);
     }
 
     /* 悬停用较淡的一档 */
@@ -2982,6 +3049,11 @@
       border-radius: 6px;
       background-color: var(--btn-primary-bg);
       overflow: hidden;
+      transition: transform 0.08s ease;
+    }
+
+    .update-split-btn:has(> :active) {
+      transform: scale(0.96);
     }
 
     /* 左侧「下载」按钮：高 28px、左右内边距 16px、字号 13px */
@@ -3084,12 +3156,16 @@
       white-space: nowrap;
       cursor: pointer;
       outline: none;
-      transition: background-color 0.08s ease;
+      transition: background-color 0.08s ease, transform 0.08s ease;
     }
 
     .update-skip-item:hover,
     .update-skip-item:focus-visible {
       background-color: var(--neutral-fill-rest);
+    }
+
+    .update-skip-item:active {
+      transform: scale(0.97);
     }
     /* ===== 设置面板内的二级页面（背景 / 布局） ===== */
 
@@ -3172,7 +3248,11 @@
       margin-right: -4px;
       color: var(--settings-text-secondary);
       cursor: pointer;
-      transition: background-color 0.08s ease;
+      transition: background-color 0.08s ease, transform 0.08s ease;
+    }
+
+    .settings-back-btn:active {
+      transform: scale(0.94);
     }
 
     .settings-back-btn:hover {
@@ -3184,7 +3264,7 @@
     #settings-page-bg .wallpaper-preview-box {
       width: auto;
       height: 150px;
-      margin: -12px 0 0;
+      margin: -6px 0 0;
       border: none;
       border-radius: 0;
     }
@@ -3233,6 +3313,78 @@
       opacity: 0.25;
       filter: grayscale(0.4);
       pointer-events: none;
+    }
+
+    /* 提前提升为合成层：按下缩放由合成器直接缩放纹理，不重新栅格化文字 */
+    .btn,
+    .icon-btn-text,
+    .settings-back-btn,
+    .theme-option,
+    .preset-card,
+    .md-swatch,
+    .icon-preset-item,
+    .suggestion-fill,
+    .manage-option,
+    .update-split-btn,
+    .update-skip-item,
+    .form-row .custom-select-display,
+    .settings-nav-row > span,
+    .settings-nav-chevron,
+    .waffle-menu-item > *,
+    .setting-row:has(> .custom-select-wrapper) > *,
+    .context-menu-item > span,
+    .context-menu-item svg {
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .icon-btn-text,
+      .settings-back-btn,
+      .theme-option,
+      .preset-card,
+      .md-swatch,
+      .icon-preset-item,
+      .suggestion-fill,
+      .manage-option,
+      .update-split-btn,
+      .update-skip-item,
+      .form-row .custom-select-display,
+      .settings-nav-row > span,
+      .settings-nav-chevron,
+      .waffle-menu-item > *,
+      .setting-row:has(> .custom-select-wrapper) > *,
+      .context-menu-item > span,
+      .context-menu-item svg {
+        will-change: auto;
+      }
+      .btn:active,
+      .icon-btn-text:active,
+      .settings-back-btn:active,
+      .theme-option:active,
+      .preset-card:active,
+      .md-swatch:active,
+      .icon-preset-item:active,
+      .suggestion-fill:active,
+      .manage-option:active,
+      .update-split-btn:has(> :active),
+      .update-skip-item:active,
+      .form-row .custom-select-display:active,
+      .quicklink-item:active,
+      .settings-nav-row:active > span,
+      .waffle-menu-item:active > *,
+      .setting-row:has(> .custom-select-wrapper):active > *,
+      .context-menu-item:active > span,
+      .context-menu-item:active svg {
+        transform: none;
+      }
+      .settings-nav-row:active .settings-nav-chevron {
+        transform: rotate(-90deg);
+      }
+      .context-menu-item[data-action="edit"]:active svg {
+        transform: scale(0.9);
+      }
     }
 
     </style>
@@ -3362,7 +3514,7 @@
                   <svg width="18" height="18" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-200h57l391-391-57-57-391 391v57Zm-40 80q-17 0-28.5-11.5T120-160v-97q0-16 6-30.5t17-25.5l505-504q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L313-143q-11 11-25.5 17t-30.5 6h-97Zm600-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
                   <span data-i18n="editCustomEngine">编辑自定义搜索引擎</span>
                 </button>
-                <div id="force-bing-cn-row" class="setting-row" style="display:none; margin-top: 8px;">
+                <div id="force-bing-cn-row" class="setting-row" style="display:none;">
                   <div class="setting-label-group">
                     <span data-i18n="forceBingCN">强制使用必应中国版</span>
                     <span class="tooltip-icon" tabindex="0">
@@ -3378,7 +3530,7 @@
                   </div>
                 </div>
                 <!-- 搜索历史记录开关 -->
-                <div class="setting-row" style="margin-top: 8px;">
+                <div class="setting-row">
                   <div class="setting-label-group" data-i18n="saveHistory">保存搜索历史记录</div>
                   <div class="switch-container">
                     <label class="switch">
@@ -3501,7 +3653,7 @@
                     <img src="img/background.webp" alt="默认背景预览" style="width:100%;height:100%;object-fit:cover;">
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
-                  <div class="setting-row" style="margin-top: 10px;">
+                  <div class="setting-row" style="margin-top: 6px;">
                     <div class="setting-label-group" data-i18n="wallpaper">壁纸</div>
                     <div class="custom-select-wrapper">
                       <select id="select-wallpaper-source" class="select-box" tabindex="-1" aria-label="壁纸来源">
@@ -3520,7 +3672,7 @@
                   </div>
                   <input type="file" id="input-wallpaper-file" class="file-input-hidden" accept="image/*,video/*">
                   <!-- 「本地文件」显示选择文件；「自定义在线链接」显示编辑链接；恢复默认由下拉选「默认」完成 -->
-                  <div id="wallpaper-file-row" style="display: flex; gap: 8px; margin-top: 10px; padding: 0 12px;">
+                  <div id="wallpaper-file-row" style="display: flex; gap: 8px; margin: 6px 0 6px; padding: 0 12px;">
                     <button type="button" class="btn btn-secondary" id="btn-upload-wallpaper" style="flex: 1;" data-i18n="uploadFile">选择文件</button>
                     <button type="button" class="btn btn-secondary" id="btn-edit-online-wallpaper" style="flex: 1; display: none;" data-i18n="editCustomLink">编辑自定义链接</button>
                   </div>
@@ -3541,7 +3693,7 @@
                     </div>
 
                     <!-- 衬底启用模糊：增强元素可见性关闭时整行置灰 -->
-                    <div class="setting-row disabled" id="enhanced-blur-row" style="margin-top: 8px;">
+                    <div class="setting-row disabled" id="enhanced-blur-row">
                       <div class="setting-label-group">
                         <span data-i18n="enhancedBlur">衬底启用模糊</span>
                         <span class="tooltip-icon" tabindex="0">
@@ -3595,7 +3747,7 @@
                     </div>
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
-                  <div class="setting-row" style="margin-top: 14px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="searchBoxPosition">搜索框位置</div>
                     <div class="custom-select-wrapper">
                       <select id="select-layout" class="select-box" tabindex="-1" aria-label="搜索框位置">
@@ -3610,7 +3762,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="setting-row" style="margin-top: 12px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showLogo">显示 Logo</div>
                     <div class="switch-container">
                       <label class="switch">
@@ -3632,7 +3784,7 @@
                     </div>
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
-                  <div class="setting-row" style="margin-top: 14px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="quicklinkPosition">快速链接位置</div>
                     <div class="custom-select-wrapper">
                       <select id="select-quicklink-position" class="select-box" tabindex="-1" aria-label="快速链接位置">
@@ -3649,7 +3801,7 @@
                     </div>
                   </div>
                   <!-- 标题与下拉合并为同一行 -->
-                  <div class="setting-row" style="margin-top: 12px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="quicklinkStyle">快速链接样式</div>
                     <div class="custom-select-wrapper">
                       <select id="select-quicklinks" class="select-box" tabindex="-1" aria-label="快速链接数量">
@@ -3664,7 +3816,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="setting-row" style="margin-top: 12px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showAddButton">显示添加按钮</div>
                     <div class="switch-container">
                       <label class="switch">
@@ -3676,7 +3828,7 @@
                 </div>
 
                 <div class="settings-card">
-                  <div class="setting-row" style="margin-bottom: 12px;">
+                  <div class="setting-row">
                     <div class="setting-label-group" data-i18n="showMenuButton">显示菜单按钮</div>
                     <div class="switch-container">
                       <label class="switch">
